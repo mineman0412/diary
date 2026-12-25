@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" id="metaThemeColor" content="#F2F4F8" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%230381FE'/%3E%3Crect x='26' y='30' width='76' height='72' rx='18' fill='%23FFFFFF'/%3E%3Cpath d='M48 68l12 12 22-24' fill='none' stroke='%230381FE' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D0%9C%D0%BE%D0%B9%20%D0%94%D0%BD%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA%20%E2%80%94%209%D0%A1%D0%A1%D0%90-251%22%2C%22short_name%22%3A%22%D0%94%D0%BD%D0%B5%D0%B2%D0%BD%D0%B8%D0%BA%209%D0%A1%D0%A1%D0%90%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23000000%22%2C%22theme_color%22%3A%22%230381FE%22%7D" />
+  <title>Мой Дневник — 9ССА-251</title>
+  <style>
+    /* =========================================================================
+       ONE UI 9 DESIGN TOKENS (LIGHT & AMOLED DARK) — ZERO EXTERNAL DEPENDENCIES
+       ========================================================================= */
+    :root {
+      --bg: #F2F4F8;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF1F6;
+      --surface-hover: #E5E9F0;
+      --text: #121417;
+      --text-sec: #667085;
+      --text-muted: #8E95A2;
+      --border: rgba(15, 23, 42, 0.06);
+      --border-strong: rgba(15, 23, 42, 0.12);
+      --accent: #0381FE;
+      --accent-soft: rgba(3, 129, 254, 0.12);
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.13);
+      --glass-bg: rgba(242, 244, 248, 0.84);
+      --dock-bg: rgba(255, 255, 255, 0.88);
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.04);
+      --shadow-dock: 0 10px 32px rgba(15, 23, 42, 0.13), 0 1px 2px rgba(15, 23, 42, 0.06);
+      --radius-card: 26px;
+      --radius-sheet: 30px;
+      --radius-squircle: 13px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark {
+      --bg: #000000;
+      --surface: #17171B;
+      --surface-alt: #23232A;
+      --surface-hover: #2C2C35;
+      --text: #F5F6FA;
+      --text-sec: #9CA3AF;
+      --text-muted: #71717A;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --accent: #3E9BFF;
+      --accent-soft: rgba(62, 155, 255, 0.16);
+      --green: #34D399;
+      --green-soft: rgba(52, 211, 153, 0.16);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
+      --glass-bg: rgba(0, 0, 0, 0.82);
+      --dock-bg: rgba(23, 23, 27, 0.9);
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.48);
+      --shadow-dock: 0 12px 36px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      padding-bottom: 104px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Tactile One UI Press */
+    .press {
+      transition: transform 0.18s var(--ease), background-color 0.18s ease, opacity 0.18s ease;
+    }
+    .press:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    .press:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       LAYOUT & STICKY COLLAPSING HEADER
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .sticky-header.scrolled {
+      border-bottom-color: var(--border);
+    }
+    .header-inner {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .compact-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .sticky-header.scrolled .compact-title-wrap {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .compact-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .compact-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .icon-btn.accent {
+      color: var(--accent);
+    }
+    .icon-btn-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sec);
+    }
+    .icon-btn-sm:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .icon-btn-sm.danger {
+      color: var(--red);
+    }
+    .icon-btn-sm.danger:hover {
+      background: var(--red-soft);
+    }
+
+    /* Viewing Area */
+    .viewing-area {
+      padding: 14px 4px 18px;
+    }
+    .viewing-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    .viewing-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sec);
+      margin-top: 6px;
+    }
+
+    /* Now Bar */
+    .now-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .now-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .now-pill.accent {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+    .now-pill.warn {
+      background: var(--amber-soft);
+      border-color: transparent;
+      color: var(--amber);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Cards & Stacks */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .card.attended {
+      box-shadow: var(--shadow-card), 0 0 0 2px rgba(16, 185, 129, 0.35);
+    }
+    .card.cancelled {
+      opacity: 0.65;
+    }
+
+    /* Horizontal Scroll Strips */
+    .h-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 4px;
+      scrollbar-width: none;
+    }
+    .h-strip::-webkit-scrollbar { display: none; }
+
+    /* Pills & Chips */
+    .pill-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--surface);
+      color: var(--text-sec);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .pill-btn.soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+    .pill-btn.neutral {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: transparent;
+    }
+    .pill-btn.danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: transparent;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Calendar Week Strip */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cal-title-box {
+      text-align: center;
+      min-width: 0;
+    }
+    .cal-range {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .cal-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-sec);
+      margin-top: 1px;
+    }
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+    .day-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 4px;
+      border-radius: 18px;
+      color: var(--text);
+    }
+    .day-cell:hover:not(:disabled):not(.selected) {
+      background: var(--surface-alt);
+    }
+    .day-cell.today:not(.selected) {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .day-cell.selected {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(3, 129, 254, 0.32);
+    }
+    .day-name {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.78;
+    }
+    .day-num {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .day-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 4px;
+    }
+
+    /* Day Subheader */
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 6px;
+    }
+    .day-heading {
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+    .day-meta {
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    /* Class Card */
+    .class-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .squircle-check {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-squircle);
+      border: 2px solid var(--border-strong);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #FFFFFF;
+      transition: all 0.2s var(--ease);
+    }
+    .squircle-check.checked {
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+    }
+    .class-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .class-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .pair-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .time-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-red { background: var(--red-soft); color: var(--red); }
+    .tag-accent { background: var(--accent-soft); color: var(--accent); }
+    .tag-neutral { background: var(--surface-alt); color: var(--text-sec); }
+
+    .class-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+    .class-title.strike {
+      text-decoration: line-through;
+      color: var(--text-sec);
+    }
+    .class-info {
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .class-footer {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .grades-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .grade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .grade-5, .grade-pass { background: var(--green-soft); color: var(--green); }
+    .grade-4 { background: var(--accent-soft); color: var(--accent); }
+    .grade-3 { background: var(--amber-soft); color: var(--amber); }
+    .grade-2, .grade-fail { background: var(--red-soft); color: var(--red); }
+
+    /* =========================================================================
+       RESULTS & ARCHIVE CONTROLS (DATE-BASED)
+       ========================================================================= */
+    .date-filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sec);
+      margin-bottom: 5px;
+      padding-left: 4px;
+    }
+    .input {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 540px) {
+      .summary-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .summary-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .big-stat {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-top: 4px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-wrap svg {
+      width: 58px;
+      height: 58px;
+      transform: rotate(-90deg);
+    }
+    .ring-val {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sec);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s var(--ease);
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      padding: 4px;
+      width: 100%;
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sec);
+      transition: all 0.2s ease;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Date Group Card (for History & Archive) */
+    .date-group-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .date-group-header {
+      width: 100%;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .date-group-header:hover {
+      background: var(--surface-alt);
+    }
+    .date-group-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .date-group-list {
+      border-top: 1px solid var(--border);
+    }
+    .date-group-item {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .date-group-item:last-child {
+      border-bottom: none;
+    }
+
+    /* File Thumb */
+    .file-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Search Row */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 32px 20px;
+    }
+    .empty-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       FLOATING GLASS PILL DOCK (BOTTOM NAVIGATION)
+       ========================================================================= */
+    .dock-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .dock {
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--dock-bg);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      box-shadow: var(--shadow-dock);
+      pointer-events: auto;
+    }
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sec);
+      transition: all 0.2s ease;
+    }
+    .dock-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       ONE UI BOTTOM SHEET MODAL
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.54);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 560px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      background: var(--surface);
+      border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetIn 0.24s var(--ease) forwards;
+    }
+    @media (min-width: 560px) {
+      .modal-sheet {
+        border-radius: var(--radius-sheet);
+        border: 1px solid var(--border);
+      }
+    }
+    @keyframes sheetIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 10px auto 2px;
+      flex-shrink: 0;
+    }
+    .sheet-body {
+      padding: 16px 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--text-sec);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-primary {
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-align: center;
+    }
+    .btn-secondary {
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text);
+      text-align: center;
+    }
+    .btn-danger {
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--red-soft);
+      color: var(--red);
+      text-align: center;
+    }
+    .btn-danger-solid {
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #DC2626;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    /* Grade Picker Grid */
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .grade-grid-extra {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .grade-opt {
+      padding: 12px 8px;
+      border-radius: 18px;
+      font-size: 18px;
+      font-weight: 800;
+      border: 2px solid transparent;
+      background: var(--surface-alt);
+      color: var(--text-sec);
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .grade-opt.text-sm {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .grade-opt.selected-green { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .grade-opt.selected-accent { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .grade-opt.selected-amber { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+    .grade-opt.selected-red { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+
+    /* Settings Switch */
+    .settings-group {
+      background: var(--surface-alt);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .settings-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .settings-item:last-child { border-bottom: none; }
+    .switch {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      padding: 4px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+      display: flex;
+      align-items: center;
+    }
+    .switch.on {
+      background: var(--accent);
+    }
+    .switch-knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s var(--ease);
+    }
+    .switch.on .switch-knob {
+      transform: translateX(20px);
+    }
+
+    /* Action List Item in Modal */
+    .action-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 20px;
+      background: var(--surface-alt);
+      text-align: left;
+    }
+    .action-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--text);
+      color: var(--bg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      animation: toastIn 0.22s var(--ease) forwards;
+    }
+    .toast.error {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== STICKY COLLAPSING HEADER ===================== -->
+  <header id="stickyHeader" class="sticky-header">
+    <div class="container header-inner">
+      <div class="compact-title-wrap">
+        <span id="compactTitle" class="compact-title truncate">Расписание</span>
+        <span class="compact-badge">9ССА-251</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="headerAddBtn" onclick="openAddPairModal()" class="icon-btn accent press" aria-label="Добавить пару" title="Добавить пару">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/></svg>
+        </button>
+
+        <button onclick="toggleTheme()" class="icon-btn press" aria-label="Сменить тему" title="Светлая / AMOLED тёмная тема">
+          <svg id="iconSun" class="hidden" width="19" height="19" fill="none" stroke="#FBBF24" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button onclick="openSettingsModal()" class="icon-btn press" aria-label="Настройки" title="Настройки">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="container">
+
+    <!-- ONE UI VIEWING AREA -->
+    <section class="viewing-area">
+      <h1 id="viewingTitle" class="viewing-title">Расписание</h1>
+      <p id="viewingSubtitle" class="viewing-sub tabular">Группа 9ССА-251 • 11 янв – 30 июн 2027</p>
+
+      <div class="now-bar">
+        <button id="nowBarWeekBtn" onclick="toggleWeekParityQuick()" class="now-pill press" title="Нажмите, чтобы инвертировать 3/4 неделю">
+          <span class="dot" style="background: var(--accent)"></span>
+          <span>9ССА-251</span>
+          <span style="opacity:0.4">•</span>
+          <span id="nowBarWeekText" style="color: var(--accent)">3 неделя</span>
+        </button>
+
+        <div id="nowBarStatusPill" class="now-pill accent tabular"></div>
+        <div id="storageFallbackPill" class="now-pill warn hidden" title="Iframe Google Sites ограничил локальное хранилище — используйте Экспорт JSON в настройках">
+          ⚠ Режим памяти (сделайте бэкап в настройках)
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: SCHEDULE ==================== -->
+    <section id="tab-schedule" class="stack">
+      <div id="monthStrip" class="h-strip"></div>
+
+      <div class="card">
+        <div class="cal-header">
+          <div class="cal-nav">
+            <button id="prevWeekBtn" onclick="shiftWeek(-1)" class="icon-btn-sm press" aria-label="Предыдущая неделя">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="nextWeekBtn" onclick="shiftWeek(1)" class="icon-btn-sm press" aria-label="Следующая неделя">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="cal-title-box">
+            <div id="weekRangeLabel" class="cal-range tabular truncate"></div>
+            <div id="weekParityLabel" class="cal-sub"></div>
+          </div>
+
+          <button onclick="goToToday()" class="pill-btn soft press">Сегодня</button>
+        </div>
+
+        <div id="daysStrip" class="days-grid"></div>
+      </div>
+
+      <div class="section-row">
+        <div style="min-width:0">
+          <h2 id="selectedDayTitle" class="day-heading truncate"></h2>
+          <p id="selectedDaySubtitle" class="day-meta tabular"></p>
+        </div>
+        <button onclick="openAddPairModal()" class="pill-btn active press">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/></svg>
+          <span>Добавить</span>
+        </button>
+      </div>
+
+      <div id="classesContainer" class="stack-sm"></div>
+    </section>
+
+    <!-- ==================== TAB 2: RESULTS (STRICTLY BY DATES) ==================== -->
+    <section id="tab-results" class="stack hidden">
+      <!-- Date Range Filter -->
+      <div class="card stack-sm">
+        <div class="date-filter-grid">
+          <div>
+            <label class="field-label" for="resFromDate">С даты</label>
+            <input id="resFromDate" type="date" min="2027-01-11" max="2027-06-30" class="input tabular" onchange="onResultsDateChange()" />
+          </div>
+          <div>
+            <label class="field-label" for="resToDate">По дату</label>
+            <input id="resToDate" type="date" min="2027-01-11" max="2027-06-30" class="input tabular" onchange="onResultsDateChange()" />
+          </div>
+        </div>
+        <div class="h-strip" style="padding-bottom:0">
+          <button onclick="setResultsPreset('toSelected')" id="resPresetSelected" class="pill-btn neutral press">До выбранного дня</button>
+          <button onclick="setResultsPreset('all')" id="resPresetAll" class="pill-btn neutral press">Весь период (Янв–Июн)</button>
+        </div>
+      </div>
+
+      <!-- Subject Filter Chips -->
+      <div class="stack-sm">
+        <div class="section-row">
+          <span style="font-size:12px; font-weight:600; color:var(--text-sec)">Фильтр по предметам</span>
+          <button id="resultsResetFilterBtn" onclick="resetResultsFilter()" class="hidden" style="font-size:12px; font-weight:700; color:var(--accent)">Сбросить</button>
+        </div>
+        <div id="resultsFilterChips" class="chip-wrap"></div>
+      </div>
+
+      <!-- Overall Summary Cards -->
+      <div id="resultsSummary" class="summary-grid"></div>
+
+      <!-- View Switcher: By Subjects vs Chronological History by Dates -->
+      <div class="segmented">
+        <button id="resViewSubjectsBtn" onclick="setResultsView('subjects')" class="seg-btn active">По предметам</button>
+        <button id="resViewHistoryBtn" onclick="setResultsView('history')" class="seg-btn">История по датам</button>
+      </div>
+
+      <!-- Per-Subject Breakdown -->
+      <div id="resultsSubjectList" class="stack-sm"></div>
+
+      <!-- Chronological History by Dates -->
+      <div id="resultsHistoryList" class="stack-sm hidden"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ARCHIVE (STRICTLY BY DATES) ==================== -->
+    <section id="tab-archive" class="stack hidden">
+      <!-- Search & Attach -->
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+          <input id="archiveSearchInput" type="text" class="search-input" oninput="renderArchive()" placeholder="Поиск по файлу, предмету или дате..." />
+        </div>
+        <button onclick="openArchiveUploadModal()" class="pill-btn active press" style="padding:10px 16px">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/></svg>
+          <span>Прикрепить</span>
+        </button>
+      </div>
+
+      <!-- Date Range Filter + Sort Order -->
+      <div class="card stack-sm">
+        <div class="date-filter-grid">
+          <div>
+            <label class="field-label" for="archFromDate">С даты</label>
+            <input id="archFromDate" type="date" min="2027-01-11" max="2027-06-30" class="input tabular" onchange="renderArchive()" />
+          </div>
+          <div>
+            <label class="field-label" for="archToDate">По дату</label>
+            <input id="archToDate" type="date" min="2027-01-11" max="2027-06-30" class="input tabular" onchange="renderArchive()" />
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
+          <button onclick="toggleArchiveSort()" id="archiveSortBtn" class="pill-btn neutral press">Сначала новые ↓</button>
+          <button onclick="resetArchiveDateFilter()" id="archiveResetDatesBtn" class="hidden" style="font-size:12px; font-weight:700; color:var(--accent)">Сбросить даты</button>
+        </div>
+      </div>
+
+      <!-- Subject Filter Chips -->
+      <div class="stack-sm">
+        <div class="section-row">
+          <span style="font-size:12px; font-weight:600; color:var(--text-sec)">Фильтр по предметам</span>
+          <button id="archiveResetFilterBtn" onclick="resetArchiveFilter()" class="hidden" style="font-size:12px; font-weight:700; color:var(--accent)">Сбросить</button>
+        </div>
+        <div id="archiveFilterChips" class="chip-wrap"></div>
+      </div>
+
+      <!-- Archive Files Grouped Strictly by Date -->
+      <div id="archiveContainer" class="stack-sm"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FLOATING GLASS PILL DOCK ===================== -->
+  <nav class="dock-wrap">
+    <div class="dock">
+      <button onclick="switchTab('schedule')" id="nav-schedule" class="dock-btn active press">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="4"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Расписание</span>
+      </button>
+      <button onclick="switchTab('results')" id="nav-results" class="dock-btn press">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span>Результаты</span>
+      </button>
+      <button onclick="switchTab('archive')" id="nav-archive" class="dock-btn press">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+        <span>Архив</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== HIDDEN FILE INPUTS ===================== -->
+  <input type="file" id="globalFileInput" multiple class="hidden" onchange="handleFilesSelected(event)" />
+  <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="handleImportJson(event)" />
+
+  <!-- ===================== ONE UI BOTTOM SHEET OVERLAY ===================== -->
+  <div id="modalOverlay" class="modal-overlay hidden" onclick="if(event.target === this) closeModal()">
+    <div id="modalContent" class="modal-sheet"></div>
+  </div>
+
+  <!-- ===================== TOAST PILL ===================== -->
+  <div id="toastContainer" class="toast-wrap"></div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    /* =========================================================================
+       1. CONSTANTS & EXACT SCHEDULE DATA (GROUP 9ССА-251)
+       ========================================================================= */
+    const START_DATE_STR = '2027-01-11';
+    const END_DATE_STR   = '2027-06-30';
+
+    const PAIR_TIMES = {
+      1: '08:30–10:00',
+      2: '10:10–11:40',
+      3: '12:00–13:30',
+      4: '14:00–15:30',
+      5: '15:50–17:20',
+      6: '17:30–19:00',
+    };
+
+    const SUBJECTS = {
+      tfupd: {
+        id: 'tfupd',
+        name: 'Технология физического уровня передачи данных',
+        short: 'Технология физ. уровня',
+        teacher: 'Синцов В.В.',
+        room: 'ауд. 204',
+        color: '#0381FE',
+      },
+      fizra: {
+        id: 'fizra',
+        name: 'Физическая культура',
+        short: 'Физическая культура',
+        teacher: 'Темеров А.И., Криворота И.С.',
+        room: 'спортивный/тренажерный зал',
+        color: '#10B981',
+      },
+      inyaz: {
+        id: 'inyaz',
+        name: 'Иностранный язык в профессиональной деятельности',
+        short: 'Иностранный язык',
+        teacher: 'Кузьмина А.И.',
+        room: 'ауд. 808',
+        color: '#EC4899',
+      },
+      mdk0101: {
+        id: 'mdk0101',
+        name: 'МДК 01.01 Компьютерные сети',
+        short: 'МДК 01.01 Комп. сети',
+        teacher: 'Поночевная И.В.',
+        room: 'ауд. 313',
+        color: '#6366F1',
+      },
+      opbd: {
+        id: 'opbd',
+        name: 'Основы проектирования баз данных',
+        short: 'Основы проектир. БД',
+        teacher: 'Поночевная И.В.',
+        room: 'ауд. 313',
+        color: '#8B5CF6',
+      },
+      mdk0102: {
+        id: 'mdk0102',
+        name: 'МДК 01.02 Организация, принципы построения и функционирования компьютерных сетей',
+        short: 'МДК 01.02 Орг. комп. сетей',
+        teacher: 'Чекан С.И.',
+        room: 'ауд. 308',
+        color: '#0EA5E9',
+      },
+      os: {
+        id: 'os',
+        name: 'Операционные системы и среды',
+        short: 'ОС и среды',
+        teacher: 'Тиллабаев А.В.',
+        room: 'ауд. 224',
+        color: '#F97316',
+      },
+      oap: {
+        id: 'oap',
+        name: 'Основы алгоритмизации и программирования',
+        short: 'Алгоритмизация и прогр.',
+        teacher: 'Верещагина Н.В.',
+        room: 'ауд. 312',
+        color: '#14B8A6',
+      },
+      mdk0501: {
+        id: 'mdk0501',
+        name: 'МДК 05.01 Выполнение работ по профессии "Оператор электронно-вычислительных и вычислительных машин"',
+        short: 'МДК 05.01 Оператор ЭВМ',
+        teacher: 'Шурухина И.Е.',
+        room: 'ауд. 220',
+        color: '#F59E0B',
+      },
+      fingram: {
+        id: 'fingram',
+        name: 'Основы финансовой грамотности',
+        short: 'Финансовая грамотность',
+        teacher: 'Лунев Р.С.',
+        room: 'ауд. 210',
+        color: '#84CC16',
+      },
+    };
+
+    const SUBJECT_LIST = Object.values(SUBJECTS);
+
+    const BASE_SCHEDULE = {
+      3: {
+        1: [
+          { pair: 2, subjectId: 'tfupd' },
+          { pair: 3, subjectId: 'tfupd' },
+          { pair: 4, subjectId: 'fizra' },
+        ],
+        2: [
+          { pair: 1, subjectId: 'mdk0101' },
+          { pair: 2, subjectId: 'opbd' },
+          { pair: 3, subjectId: 'mdk0102' },
+          { pair: 4, subjectId: 'os' },
+        ],
+        3: [
+          { pair: 1, subjectId: 'oap' },
+          { pair: 2, subjectId: 'mdk0501' },
+          { pair: 3, subjectId: 'mdk0102' },
+          { pair: 4, subjectId: 'inyaz', room: 'ауд. 808' },
+        ],
+        4: [
+          { pair: 2, subjectId: 'opbd' },
+          { pair: 3, subjectId: 'mdk0501' },
+          { pair: 4, subjectId: 'mdk0101' },
+          { pair: 5, subjectId: 'fingram' },
+        ],
+        5: [],
+        6: [],
+      },
+      4: {
+        1: [
+          { pair: 1, subjectId: 'inyaz', room: 'ауд. 552' },
+          { pair: 2, subjectId: 'tfupd' },
+          { pair: 3, subjectId: 'tfupd' },
+          { pair: 4, subjectId: 'fizra' },
+        ],
+        2: [
+          { pair: 1, subjectId: 'mdk0101' },
+          { pair: 2, subjectId: 'opbd' },
+          { pair: 3, subjectId: 'mdk0102' },
+          { pair: 4, subjectId: 'os' },
+        ],
+        3: [
+          { pair: 1, subjectId: 'oap' },
+          { pair: 2, subjectId: 'mdk0501' },
+          { pair: 3, subjectId: 'mdk0102' },
+        ],
+        4: [
+          { pair: 2, subjectId: 'opbd' },
+          { pair: 3, subjectId: 'mdk0501' },
+          { pair: 4, subjectId: 'mdk0101' },
+          { pair: 5, subjectId: 'fingram' },
+        ],
+        5: [],
+        6: [],
+      },
+    };
+
+    const MONTHS_CONFIG = [
+      { key: '2027-01', label: 'Январь',  firstDate: '2027-01-11' },
+      { key: '2027-02', label: 'Февраль', firstDate: '2027-02-01' },
+      { key: '2027-03', label: 'Март',    firstDate: '2027-03-01' },
+      { key: '2027-04', label: 'Апрель',  firstDate: '2027-04-01' },
+      { key: '2027-05', label: 'Май',     firstDate: '2027-05-03' },
+      { key: '2027-06', label: 'Июнь',    firstDate: '2027-06-01' },
+    ];
+
+    const DAY_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+    const DAY_FULL  = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+    const MONTH_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+    /* =========================================================================
+       2. SAFE STORAGE (GOOGLE SITES IFRAME SANDBOX FALLBACK)
+       ========================================================================= */
+    const STORAGE_KEY = 'diary_9ssa_251_gsites_v2';
+    let storageFallbackMode = false;
+
+    let state = {
+      attendance: {},
+      grades: {},
+      overrides: {},
+      addedPairs: {},
+      settings: {
+        invertWeeks: false,
+        theme: 'system',
+      }
+    };
+
+    let activeTab = 'schedule';
+    let selectedDateStr = getInitialDateStr();
+
+    // Results state (strictly date-based)
+    let resultsFromDate = START_DATE_STR;
+    let resultsToDate = END_DATE_STR;
+    let resultsSelectedSubjects = new Set();
+    let resultsView = 'subjects'; // 'subjects' | 'history'
+
+    // Archive state (strictly date-based)
+    let archiveSelectedSubjects = new Set();
+    let archiveSortDesc = true;
+    let collapsedDateGroups = new Set();
+    let pendingUploadTarget = null;
+
+    let filesCache = [];
+    let db = null;
+    const objectUrls = new Map();
+
+    function markStorageFallback() {
+      storageFallbackMode = true;
+      const el = document.getElementById('storageFallbackPill');
+      if (el) el.classList.remove('hidden');
+    }
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            attendance: parsed.attendance || {},
+            grades: parsed.grades || {},
+            overrides: parsed.overrides || {},
+            addedPairs: parsed.addedPairs || {},
+            settings: {
+              invertWeeks: Boolean(parsed.settings?.invertWeeks),
+              theme: parsed.settings?.theme || 'system',
+            }
+          };
+        }
+      } catch (e) {
+        markStorageFallback();
+      }
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        markStorageFallback();
+      }
+    }
+
+    /* =========================================================================
+       3. INDEXEDDB WITH SAFE IN-MEMORY FALLBACK
+       ========================================================================= */
+    function initDB() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) {
+            markStorageFallback();
+            return resolve();
+          }
+          const req = window.indexedDB.open('Diary9SSA251_GSites_FilesDB', 1);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains('files')) {
+              const store = database.createObjectStore('files', { keyPath: 'id' });
+              store.createIndex('pairKey', 'pairKey', { unique: false });
+              store.createIndex('dateStr', 'dateStr', { unique: false });
+            }
+          };
+          req.onsuccess = (e) => {
+            db = e.target.result;
+            loadFilesMetadata().then(resolve);
+          };
+          req.onerror = () => {
+            markStorageFallback();
+            resolve();
+          };
+        } catch (e) {
+          markStorageFallback();
+          resolve();
+        }
+      });
+    }
+
+    function loadFilesMetadata() {
+      return new Promise((resolve) => {
+        if (!db) return resolve();
+        try {
+          const tx = db.transaction('files', 'readonly');
+          const req = tx.objectStore('files').getAll();
+          req.onsuccess = () => {
+            filesCache = req.result || [];
+            resolve();
+          };
+          req.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    function saveFileToDB(fileRecord) {
+      return new Promise((resolve) => {
+        filesCache.push(fileRecord);
+        if (!db) return resolve();
+        try {
+          const tx = db.transaction('files', 'readwrite');
+          tx.objectStore('files').put(fileRecord);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) {
+          markStorageFallback();
+          resolve();
+        }
+      });
+    }
+
+    function deleteFileFromDB(fileId) {
+      return new Promise((resolve) => {
+        filesCache = filesCache.filter(f => f.id !== fileId);
+        if (objectUrls.has(fileId)) {
+          URL.revokeObjectURL(objectUrls.get(fileId));
+          objectUrls.delete(fileId);
+        }
+        if (!db) return resolve();
+        try {
+          const tx = db.transaction('files', 'readwrite');
+          tx.objectStore('files').delete(fileId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    function clearFilesDB() {
+      return new Promise((resolve) => {
+        filesCache = [];
+        objectUrls.forEach(url => URL.revokeObjectURL(url));
+        objectUrls.clear();
+        if (!db) return resolve();
+        try {
+          const tx = db.transaction('files', 'readwrite');
+          tx.objectStore('files').clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    function getFileObjectUrl(fileRecord) {
+      if (objectUrls.has(fileRecord.id)) return objectUrls.get(fileRecord.id);
+      const url = URL.createObjectURL(fileRecord.blob);
+      objectUrls.set(fileRecord.id, url);
+      return url;
+    }
+
+    /* =========================================================================
+       4. DATE & SCHEDULE HELPERS
+       ========================================================================= */
+    function parseDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDateStr(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayStr() {
+      return formatDateStr(new Date());
+    }
+
+    function getInitialDateStr() {
+      const today = getTodayStr();
+      if (today < START_DATE_STR) return '2027-01-11';
+      if (today > END_DATE_STR) return END_DATE_STR;
+      const d = parseDate(today);
+      if (d.getDay() === 0) {
+        d.setDate(d.getDate() + 1);
+        const next = formatDateStr(d);
+        return next <= END_DATE_STR ? next : END_DATE_STR;
+      }
+      return today;
+    }
+
+    function getMondayOfWeek(dateStr) {
+      const d = parseDate(dateStr);
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function getWeekType(dateStr) {
+      const baseMon = parseDate('2027-01-11');
+      const curMon = getMondayOfWeek(dateStr);
+      const diffWeeks = Math.round((curMon - baseMon) / (7 * 24 * 60 * 60 * 1000));
+      let weekType = Math.abs(diffWeeks) % 2 === 0 ? 3 : 4;
+      if (state.settings.invertWeeks) weekType = weekType === 3 ? 4 : 3;
+      return weekType;
+    }
+
+    function getSubjectInfo(subjectId, customName) {
+      if (subjectId && SUBJECTS[subjectId]) return SUBJECTS[subjectId];
+      return {
+        id: 'custom',
+        name: customName || 'Другой предмет',
+        short: customName || 'Другой предмет',
+        teacher: '',
+        room: '',
+        color: '#64748B',
+      };
+    }
+
+    function getClassesForDate(dateStr) {
+      const d = parseDate(dateStr);
+      const dow = d.getDay();
+      if (dow === 0) return [];
+
+      const weekType = getWeekType(dateStr);
+      const baseList = BASE_SCHEDULE[weekType][dow] || [];
+      const result = [];
+
+      for (const item of baseList) {
+        const pairKey = `${dateStr}_${item.pair}`;
+        const subj = SUBJECTS[item.subjectId];
+        const ov = state.overrides[pairKey];
+
+        if (ov && ov.type === 'cancelled') {
+          result.push({
+            pairKey,
+            pair: item.pair,
+            time: PAIR_TIMES[item.pair],
+            subjectId: item.subjectId,
+            name: subj.name,
+            short: subj.short,
+            teacher: subj.teacher,
+            room: item.room || subj.room,
+            color: subj.color,
+            isCancelled: true,
+            isReplaced: false,
+            isAdded: false,
+          });
+        } else if (ov && ov.type === 'replaced') {
+          const repSubj = getSubjectInfo(ov.subjectId, ov.customName);
+          const repPair = ov.pair ? Number(ov.pair) : item.pair;
+          result.push({
+            pairKey,
+            pair: repPair,
+            time: PAIR_TIMES[repPair] || '',
+            subjectId: ov.subjectId || 'custom',
+            customName: ov.customName || '',
+            name: repSubj.name,
+            short: repSubj.short,
+            teacher: ov.teacher !== undefined ? ov.teacher : repSubj.teacher,
+            room: ov.room !== undefined ? ov.room : repSubj.room,
+            color: repSubj.color,
+            isCancelled: false,
+            isReplaced: true,
+            isAdded: false,
+          });
+        } else {
+          result.push({
+            pairKey,
+            pair: item.pair,
+            time: PAIR_TIMES[item.pair],
+            subjectId: item.subjectId,
+            name: subj.name,
+            short: subj.short,
+            teacher: subj.teacher,
+            room: item.room || subj.room,
+            color: subj.color,
+            isCancelled: false,
+            isReplaced: false,
+            isAdded: false,
+          });
+        }
+      }
+
+      const added = state.addedPairs[dateStr] || [];
+      for (const a of added) {
+        const pairKey = `${dateStr}_add_${a.id}`;
+        const subj = getSubjectInfo(a.subjectId, a.customName);
+        result.push({
+          pairKey,
+          addedId: a.id,
+          pair: a.pair,
+          time: PAIR_TIMES[a.pair] || '',
+          subjectId: a.subjectId || 'custom',
+          customName: a.customName || '',
+          name: subj.name,
+          short: subj.short,
+          teacher: a.teacher || subj.teacher,
+          room: a.room || subj.room,
+          color: subj.color,
+          isCancelled: false,
+          isReplaced: false,
+          isAdded: true,
+        });
+      }
+
+      result.sort((a, b) => a.pair - b.pair);
+      return result;
+    }
+
+    function formatHumanDate(dateStr) {
+      const d = parseDate(dateStr);
+      return `${d.getDate()} ${MONTH_GEN[d.getMonth()]}`;
+    }
+
+    function formatDateHeader(dateStr) {
+      const d = parseDate(dateStr);
+      return `${d.getDate()} ${MONTH_GEN[d.getMonth()]} ${d.getFullYear()}, ${DAY_SHORT[d.getDay()]}`;
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' Б';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' КБ';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' МБ';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function pluralize(n, one, few, many) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return one;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
+      return many;
+    }
+
+    /* =========================================================================
+       5. THEME, COLLAPSING HEADER & NAVIGATION
+       ========================================================================= */
+    function applyTheme() {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = state.settings.theme === 'dark' || (state.settings.theme === 'system' && prefersDark);
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('iconSun').classList.toggle('hidden', !isDark);
+      document.getElementById('iconMoon').classList.toggle('hidden', isDark);
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#000000' : '#F2F4F8');
+    }
+
+    function toggleTheme() {
+      const isDarkNow = document.documentElement.classList.contains('dark');
+      state.settings.theme = isDarkNow ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('stickyHeader').classList.toggle('scrolled', window.scrollY > 52);
+    }, { passive: true });
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      const meta = {
+        schedule: { title: 'Расписание', sub: 'Группа 9ССА-251 • 11 янв – 30 июн 2027' },
+        results:  { title: 'Результаты', sub: 'Оценки и посещаемость строго по датам' },
+        archive:  { title: 'Архив',      sub: 'Конспекты и прикреплённые файлы по датам' }
+      };
+
+      document.getElementById('viewingTitle').textContent = meta[tabName].title;
+      document.getElementById('compactTitle').textContent = meta[tabName].title;
+      document.getElementById('viewingSubtitle').textContent = meta[tabName].sub;
+      document.getElementById('headerAddBtn').classList.toggle('hidden', tabName !== 'schedule');
+      // Hide week parity pill on Results & Archive tabs
+      document.getElementById('nowBarWeekBtn').classList.toggle('hidden', tabName !== 'schedule');
+
+      ['schedule', 'results', 'archive'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`nav-${t}`).classList.toggle('active', t === tabName);
+      });
+
+      renderCurrentTab();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function jumpToDate(dateStr) {
+      selectedDateStr = dateStr;
+      switchTab('schedule');
+    }
+
+    function toggleWeekParityQuick() {
+      state.settings.invertWeeks = !state.settings.invertWeeks;
+      saveState();
+      showToast(`Переключено на ${getWeekType(selectedDateStr)}-ю неделю`);
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      updateNowBar();
+      if (activeTab === 'schedule') renderScheduleTab();
+      if (activeTab === 'results') renderResultsTab();
+      if (activeTab === 'archive') renderArchive();
+    }
+
+    function updateNowBar() {
+      const wt = getWeekType(selectedDateStr);
+      document.getElementById('nowBarWeekText').textContent = `${wt} неделя`;
+
+      const pill = document.getElementById('nowBarStatusPill');
+      if (activeTab === 'schedule') {
+        const activeClasses = getClassesForDate(selectedDateStr).filter(c => !c.isCancelled);
+        const attended = activeClasses.filter(c => state.attendance[c.pairKey]).length;
+        pill.textContent = activeClasses.length > 0
+          ? `Посещено: ${attended} из ${activeClasses.length}`
+          : 'Свободный день';
+      } else if (activeTab === 'results') {
+        pill.textContent = `${formatHumanDate(resultsFromDate)} — ${formatHumanDate(resultsToDate)}`;
+      } else {
+        const validFiles = filesCache.filter(f => !f.dateStr || (f.dateStr >= START_DATE_STR && f.dateStr <= END_DATE_STR));
+        pill.textContent = `${validFiles.length} ${pluralize(validFiles.length, 'файл', 'файла', 'файлов')}`;
+      }
+    }
+
+    /* =========================================================================
+       6. TAB 1: SCHEDULE RENDERING
+       ========================================================================= */
+    function renderScheduleTab() {
+      updateNowBar();
+      renderMonthStrip();
+      renderWeekAndDaysStrip();
+      renderDayClasses();
+    }
+
+    function renderMonthStrip() {
+      const currentMonthKey = selectedDateStr.slice(0, 7);
+      document.getElementById('monthStrip').innerHTML = MONTHS_CONFIG.map(m => `
+        <button onclick="selectMonth('${m.firstDate}')" class="pill-btn press ${m.key === currentMonthKey ? 'active' : ''}">
+          ${m.label}
+        </button>
+      `).join('');
+    }
+
+    function selectMonth(firstDateStr) {
+      selectedDateStr = firstDateStr;
+      renderScheduleTab();
+    }
+
+    function shiftWeek(delta) {
+      const d = parseDate(selectedDateStr);
+      d.setDate(d.getDate() + delta * 7);
+      let nextStr = formatDateStr(d);
+      if (nextStr < START_DATE_STR) nextStr = START_DATE_STR;
+      if (nextStr > END_DATE_STR) nextStr = END_DATE_STR;
+      selectedDateStr = nextStr;
+      renderScheduleTab();
+    }
+
+    function goToToday() {
+      selectedDateStr = getInitialDateStr();
+      renderScheduleTab();
+      showToast('Открыта актуальная дата');
+    }
+
+    function selectDay(dateStr) {
+      if (dateStr < START_DATE_STR || dateStr > END_DATE_STR) return;
+      selectedDateStr = dateStr;
+      renderScheduleTab();
+    }
+
+    function renderWeekAndDaysStrip() {
+      const mon = getMondayOfWeek(selectedDateStr);
+      const sat = new Date(mon);
+      sat.setDate(mon.getDate() + 5);
+
+      const monStr = formatDateStr(mon);
+      const satStr = formatDateStr(sat);
+      const weekType = getWeekType(selectedDateStr);
+
+      document.getElementById('weekRangeLabel').textContent =
+        `${mon.getDate()} ${MONTH_GEN[mon.getMonth()]} — ${sat.getDate()} ${MONTH_GEN[sat.getMonth()]}`;
+      document.getElementById('weekParityLabel').textContent =
+        `${weekType} неделя (${weekType === 3 ? 'нечётная' : 'чётная'})`;
+
+      document.getElementById('prevWeekBtn').disabled = monStr <= START_DATE_STR;
+      document.getElementById('nextWeekBtn').disabled = satStr >= END_DATE_STR;
+
+      const todayStr = getTodayStr();
+      let html = '';
+      for (let i = 0; i < 6; i++) {
+        const d = new Date(mon);
+        d.setDate(mon.getDate() + i);
+        const dStr = formatDateStr(d);
+        const outOfBounds = dStr < START_DATE_STR || dStr > END_DATE_STR;
+        const isSelected = dStr === selectedDateStr;
+        const isToday = dStr === todayStr;
+
+        const classes = outOfBounds ? [] : getClassesForDate(dStr).filter(c => !c.isCancelled);
+        const totalActive = classes.length;
+        const attendedCount = classes.filter(c => state.attendance[c.pairKey]).length;
+
+        let dotColor = 'transparent';
+        if (totalActive > 0) {
+          if (attendedCount === totalActive) dotColor = '#10B981';
+          else if (attendedCount > 0) dotColor = '#F59E0B';
+          else dotColor = isSelected ? 'rgba(255,255,255,0.75)' : 'var(--border-strong)';
+        }
+
+        html += `
+          <button onclick="selectDay('${dStr}')" ${outOfBounds ? 'disabled' : ''} class="day-cell press ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}">
+            <span class="day-name">${DAY_SHORT[d.getDay()]}</span>
+            <span class="day-num tabular">${d.getDate()}</span>
+            <span class="day-dot" style="background:${dotColor}"></span>
+          </button>
+        `;
+      }
+      document.getElementById('daysStrip').innerHTML = html;
+    }
+
+    function renderDayClasses() {
+      const d = parseDate(selectedDateStr);
+      const classes = getClassesForDate(selectedDateStr);
+      const activeClasses = classes.filter(c => !c.isCancelled);
+      const attendedCount = activeClasses.filter(c => state.attendance[c.pairKey]).length;
+
+      document.getElementById('selectedDayTitle').textContent =
+        `${DAY_FULL[d.getDay()]}, ${d.getDate()} ${MONTH_GEN[d.getMonth()]}`;
+      document.getElementById('selectedDaySubtitle').textContent =
+        activeClasses.length > 0
+          ? `${activeClasses.length} ${pluralize(activeClasses.length, 'пара', 'пары', 'пар')} • Посещено ${attendedCount} из ${activeClasses.length}`
+          : 'Пар по расписанию нет';
+
+      const container = document.getElementById('classesContainer');
+      if (classes.length === 0) {
+        container.innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon">
+              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div style="font-size:15px; font-weight:700">Свободный день</div>
+            <p style="font-size:12px; color:var(--text-sec); margin-top:4px">Можно добавить замену или дополнительную пару (1–6).</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = classes.map(cls => renderClassCard(cls)).join('');
+    }
+
+    function getGradePillClass(val) {
+      if (val === 'Зачёт') return 'grade-pass';
+      if (val === 'Незачёт') return 'grade-fail';
+      switch (Number(val)) {
+        case 5: return 'grade-5';
+        case 4: return 'grade-4';
+        case 3: return 'grade-3';
+        default: return 'grade-2';
+      }
+    }
+
+    function renderClassCard(cls) {
+      const isAttended = Boolean(state.attendance[cls.pairKey]);
+      const grades = state.grades[cls.pairKey] || [];
+      const pairFiles = filesCache.filter(f => f.pairKey === cls.pairKey);
+
+      if (cls.isCancelled) {
+        return `
+          <div class="card cancelled">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px">
+              <div style="min-width:0">
+                <div class="class-badges">
+                  <span class="pair-label tabular">${cls.pair} пара</span>
+                  <span class="time-label tabular">${cls.time}</span>
+                  <span class="tag tag-red">Отменена</span>
+                </div>
+                <div class="class-title strike">${escapeHtml(cls.name)}</div>
+                <div class="class-info">${escapeHtml(cls.teacher)} • ${escapeHtml(cls.room)}</div>
+              </div>
+              <button onclick="restorePair('${cls.pairKey}')" class="pill-btn neutral press">Вернуть</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const gradesHtml = grades.map(g => `
+        <button onclick="openGradeDetailModal('${cls.pairKey}', '${g.id}')" class="grade-pill press ${getGradePillClass(g.value)}">
+          <span class="tabular">${escapeHtml(g.value)}</span>
+          ${g.comment ? `<span class="truncate" style="max-width:90px; font-weight:500; opacity:0.85">· ${escapeHtml(g.comment)}</span>` : ''}
+        </button>
+      `).join('');
+
+      return `
+        <div class="card ${isAttended ? 'attended' : ''}">
+          <div class="class-top">
+            <button onclick="toggleAttendance('${cls.pairKey}')" class="squircle-check press ${isAttended ? 'checked' : ''}" aria-label="Отметить посещаемость">
+              ${isAttended ? `<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
+            </button>
+
+            <div class="class-body">
+              <div class="class-badges">
+                <span class="pair-label tabular">
+                  <span class="dot" style="background:${cls.color}"></span>
+                  ${cls.pair} пара
+                </span>
+                <span class="time-label tabular">${cls.time}</span>
+                ${isAttended ? `<span class="tag tag-green">Посещено</span>` : ''}
+                ${cls.isReplaced ? `<span class="tag tag-amber">Замена</span>` : ''}
+                ${cls.isAdded ? `<span class="tag tag-accent">Доп. пара</span>` : ''}
+              </div>
+
+              <div class="class-title">${escapeHtml(cls.name)}</div>
+
+              <div class="class-info">
+                ${cls.teacher ? `<span>${escapeHtml(cls.teacher)}</span>` : ''}
+                ${cls.teacher && cls.room ? `<span style="opacity:0.4">•</span>` : ''}
+                ${cls.room ? `<span style="font-weight:600; color:var(--text)">${escapeHtml(cls.room)}</span>` : ''}
+              </div>
+            </div>
+
+            <button onclick="openPairActionsModal('${cls.pairKey}', ${cls.isAdded}, '${cls.addedId || ''}')" class="icon-btn-sm press" title="Управление парой">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+            </button>
+          </div>
+
+          <div class="class-footer">
+            <div class="grades-row">
+              ${gradesHtml}
+              <button onclick="openAddGradeModal('${cls.pairKey}', '${escapeHtml(cls.short)}')" class="pill-btn neutral press" style="padding:5px 11px">+ Оценка</button>
+            </div>
+
+            <button onclick="openPairFilesModal('${cls.pairKey}', ${cls.pair}, '${cls.subjectId}', '${escapeHtml(cls.customName || '')}')" class="pill-btn press ${pairFiles.length > 0 ? 'soft' : 'neutral'}" style="padding:5px 11px">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+              <span class="tabular">${pairFiles.length > 0 ? `Файлы (${pairFiles.length})` : 'Файлы'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleAttendance(pairKey) {
+      if (state.attendance[pairKey]) delete state.attendance[pairKey];
+      else state.attendance[pairKey] = true;
+      saveState();
+      renderScheduleTab();
+    }
+
+    /* =========================================================================
+       7. TAB 2: RESULTS (STRICTLY BY DATES — NO WEEK GROUPING)
+       ========================================================================= */
+    function onResultsDateChange() {
+      const fromEl = document.getElementById('resFromDate');
+      const toEl = document.getElementById('resToDate');
+      let f = fromEl.value || START_DATE_STR;
+      let t = toEl.value || END_DATE_STR;
+      if (f < START_DATE_STR) f = START_DATE_STR;
+      if (t > END_DATE_STR) t = END_DATE_STR;
+      if (f > t) t = f;
+      resultsFromDate = f;
+      resultsToDate = t;
+      renderResultsTab();
+    }
+
+    function setResultsPreset(preset) {
+      resultsFromDate = START_DATE_STR;
+      resultsToDate = preset === 'toSelected' ? selectedDateStr : END_DATE_STR;
+      renderResultsTab();
+    }
+
+    function setResultsView(view) {
+      resultsView = view;
+      document.getElementById('resViewSubjectsBtn').classList.toggle('active', view === 'subjects');
+      document.getElementById('resViewHistoryBtn').classList.toggle('active', view === 'history');
+      document.getElementById('resultsSubjectList').classList.toggle('hidden', view !== 'subjects');
+      document.getElementById('resultsHistoryList').classList.toggle('hidden', view !== 'history');
+    }
+
+    function toggleResultsSubject(sid) {
+      if (resultsSelectedSubjects.has(sid)) resultsSelectedSubjects.delete(sid);
+      else resultsSelectedSubjects.add(sid);
+      renderResultsTab();
+    }
+
+    function resetResultsFilter() {
+      resultsSelectedSubjects.clear();
+      renderResultsTab();
+    }
+
+    function computeDateBasedStats() {
+      const statsBySubj = {};
+      const historyByDate = {};
+
+      SUBJECT_LIST.forEach(s => {
+        statsBySubj[s.id] = { subject: s, totalPairs: 0, attendedPairs: 0, grades: [] };
+      });
+
+      const cur = parseDate(resultsFromDate);
+      const end = parseDate(resultsToDate);
+
+      while (cur <= end) {
+        const dStr = formatDateStr(cur);
+        const classes = getClassesForDate(dStr);
+
+        for (const cls of classes) {
+          if (cls.isCancelled) continue;
+          const sKey = cls.subjectId === 'custom' ? `custom_${cls.customName}` : cls.subjectId;
+          if (!statsBySubj[sKey]) {
+            statsBySubj[sKey] = {
+              subject: getSubjectInfo(cls.subjectId, cls.customName),
+              totalPairs: 0,
+              attendedPairs: 0,
+              grades: [],
+            };
+          }
+
+          const isAttended = Boolean(state.attendance[cls.pairKey]);
+          const pairGrades = state.grades[cls.pairKey] || [];
+
+          statsBySubj[sKey].totalPairs += 1;
+          if (isAttended) statsBySubj[sKey].attendedPairs += 1;
+          for (const g of pairGrades) {
+            statsBySubj[sKey].grades.push({ ...g, dateStr: dStr, pairKey: cls.pairKey });
+          }
+
+          // Add to chronological date history if attended or has grades
+          if (isAttended || pairGrades.length > 0) {
+            if (!historyByDate[dStr]) historyByDate[dStr] = [];
+            historyByDate[dStr].push({
+              dateStr: dStr,
+              pairKey: cls.pairKey,
+              pair: cls.pair,
+              subjectKey: sKey,
+              subject: statsBySubj[sKey].subject,
+              isAttended,
+              grades: pairGrades,
+            });
+          }
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      return { statsBySubj, historyByDate };
+    }
+
+    function renderResultsTab() {
+      updateNowBar();
+      document.getElementById('resFromDate').value = resultsFromDate;
+      document.getElementById('resToDate').value = resultsToDate;
+
+      const isAllPreset = resultsFromDate === START_DATE_STR && resultsToDate === END_DATE_STR;
+      const isSelPreset = resultsFromDate === START_DATE_STR && resultsToDate === selectedDateStr;
+      document.getElementById('resPresetAll').className = `pill-btn press ${isAllPreset ? 'active' : 'neutral'}`;
+      document.getElementById('resPresetSelected').className = `pill-btn press ${isSelPreset && !isAllPreset ? 'active' : 'neutral'}`;
+
+      const { statsBySubj, historyByDate } = computeDateBasedStats();
+      const allEntries = Object.values(statsBySubj);
+      const isFiltered = resultsSelectedSubjects.size > 0;
+      document.getElementById('resultsResetFilterBtn').classList.toggle('hidden', !isFiltered);
+
+      document.getElementById('resultsFilterChips').innerHTML = `
+        <button onclick="resetResultsFilter()" class="pill-btn press ${!isFiltered ? 'active' : ''}">Все предметы</button>
+        ${allEntries.map(e => {
+          const sid = e.subject.id === 'custom' ? `custom_${e.subject.name}` : e.subject.id;
+          const active = resultsSelectedSubjects.has(sid);
+          return `
+            <button onclick="toggleResultsSubject('${escapeHtml(sid)}')" class="pill-btn press ${active ? 'active' : ''}">
+              <span class="dot" style="background:${active ? '#fff' : e.subject.color}"></span>
+              <span>${escapeHtml(e.subject.short)}</span>
+            </button>
+          `;
+        }).join('')}
+      `;
+
+      const visibleEntries = isFiltered
+        ? allEntries.filter(e => {
+            const sid = e.subject.id === 'custom' ? `custom_${e.subject.name}` : e.subject.id;
+            return resultsSelectedSubjects.has(sid);
+          })
+        : allEntries;
+
+      const calcTotals = (entries) => {
+        let totalP = 0, attP = 0, numSum = 0, numCnt = 0, allGradeCnt = 0;
+        entries.forEach(e => {
+          totalP += e.totalPairs;
+          attP += e.attendedPairs;
+          e.grades.forEach(g => {
+            allGradeCnt++;
+            const n = Number(g.value);
+            if (!isNaN(n) && n >= 2 && n <= 5) { numSum += n; numCnt++; }
+          });
+        });
+        return {
+          totalP, attP,
+          attPct: totalP > 0 ? (attP / totalP) * 100 : 0,
+          gpa: numCnt > 0 ? (numSum / numCnt) : null,
+          allGradeCnt
+        };
+      };
+
+      const vis = calcTotals(visibleEntries);
+      const abs = calcTotals(allEntries);
+
+      const gpaColor = vis.gpa === null ? 'var(--text-muted)' :
+        vis.gpa >= 4.5 ? 'var(--green)' :
+        vis.gpa >= 3.5 ? 'var(--accent)' :
+        vis.gpa >= 2.5 ? 'var(--amber)' : 'var(--red)';
+
+      const circ = 2 * Math.PI * 24;
+      const gpaPct = vis.gpa !== null ? Math.min(100, (vis.gpa / 5) * 100) : 0;
+      const gpaOffset = circ - (gpaPct / 100) * circ;
+      const attOffset = circ - (vis.attPct / 100) * circ;
+
+      document.getElementById('resultsSummary').innerHTML = `
+        <div class="card summary-card">
+          <div>
+            <div style="font-size:12px; font-weight:600; color:var(--text-sec)">${isFiltered ? 'Средний балл (фильтр)' : 'Общий средний балл'}</div>
+            <div class="big-stat tabular" style="color:${gpaColor}">${vis.gpa !== null ? vis.gpa.toFixed(2) : '—'}</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px" class="tabular">
+              ${vis.allGradeCnt} ${pluralize(vis.allGradeCnt, 'оценка', 'оценки', 'оценок')}
+              ${isFiltered && abs.gpa !== null ? ` • Общий: ${abs.gpa.toFixed(2)}` : ''}
+            </div>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="24" fill="none" stroke="var(--surface-alt)" stroke-width="5"/>
+              <circle cx="28" cy="28" r="24" fill="none" stroke="${gpaColor}" stroke-width="5" stroke-linecap="round"
+                stroke-dasharray="${circ}" stroke-dashoffset="${gpaOffset}"/>
+            </svg>
+            <span class="ring-val tabular">${vis.gpa !== null ? Math.round(gpaPct) + '%' : '—'}</span>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <div>
+            <div style="font-size:12px; font-weight:600; color:var(--text-sec)">${isFiltered ? 'Посещаемость (фильтр)' : 'Общая посещаемость'}</div>
+            <div class="big-stat tabular">${vis.totalP > 0 ? vis.attPct.toFixed(1) + '%' : '0%'}</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px" class="tabular">
+              ${vis.attP} из ${vis.totalP} пар
+              ${isFiltered ? ` • Общая: ${abs.totalP > 0 ? abs.attPct.toFixed(1) : 0}%` : ''}
+            </div>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="24" fill="none" stroke="var(--surface-alt)" stroke-width="5"/>
+              <circle cx="28" cy="28" r="24" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round"
+                stroke-dasharray="${circ}" stroke-dashoffset="${attOffset}"/>
+            </svg>
+            <span class="ring-val tabular">${Math.round(vis.attPct)}%</span>
+          </div>
+        </div>
+      `;
+
+      // Render Per-Subject List
+      document.getElementById('resultsSubjectList').innerHTML = visibleEntries.map(e => {
+        const s = e.subject;
+        const attPct = e.totalPairs > 0 ? (e.attendedPairs / e.totalPairs) * 100 : 0;
+        const numGrades = e.grades.map(g => Number(g.value)).filter(n => !isNaN(n) && n >= 2 && n <= 5);
+        const gpa = numGrades.length > 0 ? (numGrades.reduce((a, b) => a + b, 0) / numGrades.length) : null;
+        const sColor = gpa === null ? 'var(--text-muted)' :
+          gpa >= 4.5 ? 'var(--green)' :
+          gpa >= 3.5 ? 'var(--accent)' :
+          gpa >= 2.5 ? 'var(--amber)' : 'var(--red)';
+
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px">
+              <div style="min-width:0">
+                <div style="display:flex; align-items:center; gap:8px">
+                  <span class="dot" style="background:${s.color}"></span>
+                  <div style="font-size:15px; font-weight:700; line-height:1.3">${escapeHtml(s.name)}</div>
+                </div>
+                ${s.teacher ? `<div style="font-size:12px; color:var(--text-sec); margin-top:3px; padding-left:16px">${escapeHtml(s.teacher)}</div>` : ''}
+              </div>
+              <div style="text-align:right; flex-shrink:0">
+                <div style="font-size:20px; font-weight:800; color:${sColor}" class="tabular">${gpa !== null ? gpa.toFixed(2) : '—'}</div>
+                <div style="font-size:10px; font-weight:700; color:var(--text-muted); text-transform:uppercase">Ср. балл</div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px">
+              <div style="display:flex; justify-content:space-between; font-size:12px">
+                <span style="color:var(--text-sec)">Посещаемость</span>
+                <span class="tabular" style="font-weight:700">${e.totalPairs > 0 ? attPct.toFixed(1) + '%' : '0%'} <span style="font-weight:500; color:var(--text-muted)">(${e.attendedPairs} из ${e.totalPairs})</span></span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-bar" style="width:${attPct.toFixed(1)}%; background:${s.color}"></div>
+              </div>
+            </div>
+
+            ${e.grades.length > 0 ? `
+              <div class="grades-row" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border)">
+                ${e.grades.map(g => `
+                  <button onclick="openGradeDetailModal('${g.pairKey}', '${g.id}')" class="grade-pill press ${getGradePillClass(g.value)}">
+                    <span class="tabular">${escapeHtml(g.value)}</span>
+                    <span style="font-size:10px; font-weight:500; opacity:0.85">${formatHumanDate(g.dateStr)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Render Chronological History strictly by Date (newest to oldest)
+      const sortedDates = Object.keys(historyByDate).sort((a, b) => b.localeCompare(a));
+      const historyBlocks = [];
+
+      for (const dStr of sortedDates) {
+        const items = historyByDate[dStr].filter(item => !isFiltered || resultsSelectedSubjects.has(item.subjectKey));
+        if (items.length === 0) continue;
+
+        historyBlocks.push(`
+          <div class="date-group-card">
+            <div class="date-group-header" onclick="jumpToDate('${dStr}')" style="cursor:pointer">
+              <div style="display:flex; align-items:center; gap:8px">
+                <span class="date-group-title">${formatDateHeader(dStr)}</span>
+                <span class="tag tag-neutral tabular">${items.length}</span>
+              </div>
+              <span style="font-size:12px; font-weight:600; color:var(--accent)">Открыть →</span>
+            </div>
+            <div class="date-group-list">
+              ${items.map(item => `
+                <div class="date-group-item" style="justify-content:space-between; flex-wrap:wrap">
+                  <div style="min-width:0; flex:1">
+                    <div style="display:flex; align-items:center; gap:6px">
+                      <span class="dot" style="background:${item.subject.color}"></span>
+                      <span style="font-size:13px; font-weight:700">${escapeHtml(item.subject.short)}</span>
+                      <span style="font-size:11px; color:var(--text-muted)" class="tabular">${item.pair} пара</span>
+                    </div>
+                  </div>
+                  <div class="grades-row">
+                    ${item.isAttended ? `<span class="tag tag-green">Посещено</span>` : ''}
+                    ${item.grades.map(g => `
+                      <button onclick="openGradeDetailModal('${item.pairKey}', '${g.id}')" class="grade-pill press ${getGradePillClass(g.value)}">
+                        ${escapeHtml(g.value)}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `);
+      }
+
+      document.getElementById('resultsHistoryList').innerHTML = historyBlocks.length > 0
+        ? historyBlocks.join('')
+        : `
+          <div class="card empty-state">
+            <div style="font-size:15px; font-weight:700">Записей пока нет</div>
+            <p style="font-size:12px; color:var(--text-sec); margin-top:4px">Отмечайте посещаемость и ставьте оценки в расписании — здесь появится хронология по датам.</p>
+          </div>
+        `;
+    }
+
+    /* =========================================================================
+       8. TAB 3: ARCHIVE (STRICTLY BY DATES — NO WEEK GROUPING)
+       ========================================================================= */
+    function toggleArchiveSubject(sid) {
+      if (archiveSelectedSubjects.has(sid)) archiveSelectedSubjects.delete(sid);
+      else archiveSelectedSubjects.add(sid);
+      renderArchive();
+    }
+
+    function resetArchiveFilter() {
+      archiveSelectedSubjects.clear();
+      renderArchive();
+    }
+
+    function toggleArchiveSort() {
+      archiveSortDesc = !archiveSortDesc;
+      document.getElementById('archiveSortBtn').textContent = archiveSortDesc ? 'Сначала новые ↓' : 'Сначала старые ↑';
+      renderArchive();
+    }
+
+    function resetArchiveDateFilter() {
+      document.getElementById('archFromDate').value = '';
+      document.getElementById('archToDate').value = '';
+      renderArchive();
+    }
+
+    function toggleDateGroup(dateStr) {
+      if (collapsedDateGroups.has(dateStr)) collapsedDateGroups.delete(dateStr);
+      else collapsedDateGroups.add(dateStr);
+      renderArchive();
+    }
+
+    function renderArchive() {
+      updateNowBar();
+      const isFiltered = archiveSelectedSubjects.size > 0;
+      document.getElementById('archiveResetFilterBtn').classList.toggle('hidden', !isFiltered);
+
+      const fromDate = document.getElementById('archFromDate').value;
+      const toDate = document.getElementById('archToDate').value;
+      document.getElementById('archiveResetDatesBtn').classList.toggle('hidden', !fromDate && !toDate);
+
+      document.getElementById('archiveFilterChips').innerHTML = `
+        <button onclick="resetArchiveFilter()" class="pill-btn press ${!isFiltered ? 'active' : ''}">Все предметы</button>
+        ${SUBJECT_LIST.map(s => {
+          const active = archiveSelectedSubjects.has(s.id);
+          return `
+            <button onclick="toggleArchiveSubject('${s.id}')" class="pill-btn press ${active ? 'active' : ''}">
+              <span class="dot" style="background:${active ? '#fff' : s.color}"></span>
+              <span>${escapeHtml(s.short)}</span>
+            </button>
+          `;
+        }).join('')}
+      `;
+
+      const query = (document.getElementById('archiveSearchInput').value || '').trim().toLowerCase();
+      const filtered = filesCache.filter(f => {
+        if (f.dateStr && (f.dateStr < START_DATE_STR || f.dateStr > END_DATE_STR)) return false;
+        if (fromDate && f.dateStr < fromDate) return false;
+        if (toDate && f.dateStr > toDate) return false;
+        if (isFiltered && !archiveSelectedSubjects.has(f.subjectId)) return false;
+        if (query) {
+          const subj = getSubjectInfo(f.subjectId, f.customName);
+          const hay = `${f.name} ${subj.name} ${subj.short} ${formatDateHeader(f.dateStr)}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('archiveContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon">
+              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+            </div>
+            <div style="font-size:15px; font-weight:700">${filesCache.length === 0 ? 'Архив пока пуст' : 'Файлы не найдены'}</div>
+            <p style="font-size:12px; color:var(--text-sec); margin-top:4px">
+              ${filesCache.length === 0
+                ? 'Прикрепляйте фото конспектов, PDF и документы к парам — они автоматически сгруппируются здесь по датам.'
+                : 'Попробуйте изменить фильтр по датам, предметам или поисковый запрос.'}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      // Group strictly by exact dateStr (YYYY-MM-DD)
+      const groups = {};
+      filtered.forEach(f => {
+        const dKey = f.dateStr || START_DATE_STR;
+        if (!groups[dKey]) groups[dKey] = [];
+        groups[dKey].push(f);
+      });
+
+      const sortedDates = Object.keys(groups).sort((a, b) => archiveSortDesc ? b.localeCompare(a) : a.localeCompare(b));
+
+      container.innerHTML = sortedDates.map(dKey => {
+        const items = groups[dKey].sort((a, b) => (a.pairNum || 0) - (b.pairNum || 0));
+        const isCollapsed = collapsedDateGroups.has(dKey);
+
+        return `
+          <div class="date-group-card">
+            <button onclick="toggleDateGroup('${dKey}')" class="date-group-header">
+              <div style="display:flex; align-items:center; gap:8px">
+                <span class="date-group-title">${formatDateHeader(dKey)}</span>
+                <span class="tag tag-neutral tabular">${items.length}</span>
+              </div>
+              <svg width="16" height="16" fill="none" stroke="var(--text-muted)" stroke-width="2.2" viewBox="0 0 24 24" style="transform:${isCollapsed ? 'rotate(-90deg)' : 'none'}; transition:transform 0.2s"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            ${!isCollapsed ? `
+              <div class="date-group-list">
+                ${items.map(f => {
+                  const subj = getSubjectInfo(f.subjectId, f.customName);
+                  return `
+                    <div class="date-group-item">
+                      ${renderFileThumb(f)}
+                      <div style="flex:1; min-width:0">
+                        <div class="truncate" style="font-size:13px; font-weight:700">${escapeHtml(f.name)}</div>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:4px">
+                          <span class="tag tag-neutral" style="color:${subj.color}">${escapeHtml(subj.short)}</span>
+                          <span style="font-size:11px; color:var(--text-muted)" class="tabular">${f.pairNum} пара • ${formatFileSize(f.size)}</span>
+                        </div>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:2px; flex-shrink:0">
+                        <button onclick="previewFile('${f.id}')" class="icon-btn-sm press" title="Просмотр">
+                          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </button>
+                        <button onclick="downloadFile('${f.id}')" class="icon-btn-sm press" title="Скачать">
+                          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        </button>
+                        <button onclick="confirmDeleteFile('${f.id}')" class="icon-btn-sm danger press" title="Удалить">
+                          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFileThumb(f) {
+      if (f.type && f.type.startsWith('image/')) {
+        const url = getFileObjectUrl(f);
+        return `<img src="${url}" alt="" class="file-thumb" onclick="previewFile('${f.id}')" />`;
+      }
+      const ext = (f.name.split('.').pop() || 'FILE').toUpperCase().slice(0, 4);
+      const isPdf = f.type === 'application/pdf' || ext === 'PDF';
+      return `
+        <div onclick="previewFile('${f.id}')" class="file-thumb" style="background:${isPdf ? 'var(--red-soft)' : 'var(--accent-soft)'}; color:${isPdf ? 'var(--red)' : 'var(--accent)'}">
+          ${escapeHtml(ext)}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       9. BOTTOM SHEETS (GRADES, PAIR ACTIONS, REPLACE, ADD, FILES, SETTINGS)
+       ========================================================================= */
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = `<div class="sheet-handle"></div>${html}`;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // --- Add Grade (5, 4, 3, 2, Зачёт, Незачёт) ---
+    let selectedGradeVal = 5;
+    function openAddGradeModal(pairKey, subjectShort) {
+      selectedGradeVal = 5;
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-header">
+            <div>
+              <div class="sheet-title">Новая оценка</div>
+              <div style="font-size:12px; color:var(--text-sec)">${subjectShort}</div>
+            </div>
+            <button onclick="closeModal()" class="close-btn press">✕</button>
+          </div>
+
+          <div>
+            <div class="grade-grid">
+              ${[5, 4, 3, 2].map(v => `
+                <button type="button" onclick="pickGradeValue(${v})" id="gradeOpt_${v}" class="grade-opt press tabular ${v === 5 ? 'selected-green' : ''}">${v}</button>
+              `).join('')}
+            </div>
+            <div class="grade-grid-extra">
+              <button type="button" onclick="pickGradeValue('Зачёт')" id="gradeOpt_Зачёт" class="grade-opt text-sm press">Зачёт</button>
+              <button type="button" onclick="pickGradeValue('Незачёт')" id="gradeOpt_Незачёт" class="grade-opt text-sm press">Незачёт</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="gradeCommentInput">Комментарий</label>
+            <input id="gradeCommentInput" type="text" class="input" placeholder="Лабораторная, тест, ответ на паре..." />
+          </div>
+
+          <div class="btn-row">
+            <button onclick="closeModal()" class="btn-secondary press">Отмена</button>
+            <button onclick="saveNewGrade('${pairKey}')" class="btn-primary press">Сохранить</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function pickGradeValue(val) {
+      selectedGradeVal = val;
+      const allVals = [5, 4, 3, 2, 'Зачёт', 'Незачёт'];
+      const mapCls = {
+        5: 'selected-green',
+        4: 'selected-accent',
+        3: 'selected-amber',
+        2: 'selected-red',
+        'Зачёт': 'selected-green',
+        'Незачёт': 'selected-red',
+      };
+      allVals.forEach(v => {
+        const el = document.getElementById(`gradeOpt_${v}`);
+        if (!el) return;
+        const isText = typeof v === 'string';
+        el.className = `grade-opt press ${isText ? 'text-sm' : 'tabular'} ${v === val ? mapCls[v] : ''}`;
+      });
+    }
+
+    function saveNewGrade(pairKey) {
+      const comment = document.getElementById('gradeCommentInput').value.trim();
+      if (!state.grades[pairKey]) state.grades[pairKey] = [];
+      state.grades[pairKey].push({
+        id: 'g_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        value: selectedGradeVal,
+        comment,
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      closeModal();
+      showToast(`Оценка «${selectedGradeVal}» сохранена`);
+      renderCurrentTab();
+    }
+
+    function openGradeDetailModal(pairKey, gradeId) {
+      const g = (state.grades[pairKey] || []).find(x => x.id === gradeId);
+      if (!g) return;
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-header">
+            <div class="sheet-title">Детали оценки</div>
+            <button onclick="closeModal()" class="close-btn press">✕</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; padding:14px; border-radius:20px; background:var(--surface-alt)">
+            <div class="grade-pill ${getGradePillClass(g.value)}" style="padding:10px 16px; font-size:18px">${escapeHtml(g.value)}</div>
+            <div style="min-width:0">
+              <div style="font-size:14px; font-weight:700">${escapeHtml(g.comment || 'Без комментария')}</div>
+              <div style="font-size:12px; color:var(--text-sec); margin-top:2px">${formatDateHeader(pairKey.slice(0, 10))}</div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button onclick="deleteGrade('${pairKey}', '${gradeId}')" class="btn-danger press">Удалить</button>
+            <button onclick="closeModal()" class="btn-secondary press">Закрыть</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function deleteGrade(pairKey, gradeId) {
+      if (!state.grades[pairKey]) return;
+      state.grades[pairKey] = state.grades[pairKey].filter(x => x.id !== gradeId);
+      if (state.grades[pairKey].length === 0) delete state.grades[pairKey];
+      saveState();
+      closeModal();
+      showToast('Оценка удалена');
+      renderCurrentTab();
+    }
+
+    // --- Pair Actions ---
+    function openPairActionsModal(pairKey, isAdded, addedId) {
+      const ov = state.overrides[pairKey];
+      const isReplaced = ov && ov.type === 'replaced';
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-header">
+            <div class="sheet-title">Управление парой</div>
+            <button onclick="closeModal()" class="close-btn press">✕</button>
+          </div>
+          ${!isAdded ? `
+            <button onclick="openReplacePairModal('${pairKey}')" class="action-item press">
+              <div class="action-icon" style="background:var(--amber-soft); color:var(--amber)">⇄</div>
+              <div>
+                <div style="font-size:14px; font-weight:700">Заменить пару</div>
+                <div style="font-size:12px; color:var(--text-sec)">Изменить номер (1–6), предмет или аудиторию</div>
+              </div>
+            </button>
+            ${isReplaced ? `
+              <button onclick="restorePair('${pairKey}'); closeModal();" class="action-item press">
+                <div class="action-icon" style="background:var(--green-soft); color:var(--green)">↺</div>
+                <div>
+                  <div style="font-size:14px; font-weight:700">Вернуть оригинал</div>
+                  <div style="font-size:12px; color:var(--text-sec)">Отменить замену и восстановить пару</div>
+                </div>
+              </button>
+            ` : ''}
+            <button onclick="cancelPair('${pairKey}')" class="action-item press" style="background:var(--red-soft)">
+              <div class="action-icon" style="background:rgba(239,68,68,0.18); color:var(--red)">✕</div>
+              <div>
+                <div style="font-size:14px; font-weight:700; color:var(--red)">Отменить пару</div>
+                <div style="font-size:12px; color:var(--red); opacity:0.8">Исключить из подсчёта посещаемости</div>
+              </div>
+            </button>
+          ` : `
+            <button onclick="deleteAddedPair('${selectedDateStr}', '${addedId}', '${pairKey}')" class="action-item press" style="background:var(--red-soft)">
+              <div class="action-icon" style="background:rgba(239,68,68,0.18); color:var(--red)">🗑</div>
+              <div>
+                <div style="font-size:14px; font-weight:700; color:var(--red)">Удалить добавленную пару</div>
+                <div style="font-size:12px; color:var(--red); opacity:0.8">Убрать пару из расписания дня</div>
+              </div>
+            </button>
+          `}
+        </div>
+      `);
+    }
+
+    function cancelPair(pairKey) {
+      state.overrides[pairKey] = { type: 'cancelled' };
+      delete state.attendance[pairKey];
+      saveState();
+      closeModal();
+      showToast('Пара отменена');
+      renderScheduleTab();
+    }
+
+    function restorePair(pairKey) {
+      delete state.overrides[pairKey];
+      saveState();
+      showToast('Пара восстановлена');
+      renderScheduleTab();
+    }
+
+    function deleteAddedPair(dateStr, addedId, pairKey) {
+      if (state.addedPairs[dateStr]) {
+        state.addedPairs[dateStr] = state.addedPairs[dateStr].filter(p => p.id !== addedId);
+        if (state.addedPairs[dateStr].length === 0) delete state.addedPairs[dateStr];
+      }
+      delete state.attendance[pairKey];
+      delete state.grades[pairKey];
+      saveState();
+      closeModal();
+      showToast('Пара удалена');
+      renderScheduleTab();
+    }
+
+    // --- Replace Pair ---
+    function openReplacePairModal(pairKey) {
+      const ov = state.overrides[pairKey];
+      const currentPairNum = (ov && ov.pair) ? Number(ov.pair) : (Number(pairKey.split('_')[1]) || 1);
+      const optionsHtml = SUBJECT_LIST.map(s => `<option value="${s.id}">${escapeHtml(s.short)}</option>`).join('');
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-header">
+            <div class="sheet-title">Замена пары</div>
+            <button onclick="closeModal()" class="close-btn press">✕</button>
+          </div>
+          <div class="stack-sm">
+            <div>
+              <label class="field-label">Номер пары</label>
+              <select id="repPairNum" class="input">
+                ${[1,2,3,4,5,6].map(n => `<option value="${n}" ${n === currentPairNum ? 'selected' : ''}>${n} пара (${PAIR_TIMES[n]})</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Предмет</label>
+              <select id="repSubjectSelect" class="input" onchange="onReplaceSubjectChange()">
+                ${optionsHtml}
+                <option value="custom">— Свой предмет —</option>
+              </select>
+            </div>
+            <div id="repCustomNameWrap" class="hidden">
+              <label class="field-label">Название предмета</label>
+              <input id="repCustomName" type="text" class="input" placeholder="Введите название..." />
+            </div>
+            <div class="date-filter-grid">
+              <div>
+                <label class="field-label">Преподаватель</label>
+                <input id="repTeacher" type="text" class="input" />
+              </div>
+              <div>
+                <label class="field-label">Аудитория</label>
+                <input id="repRoom" type="text" class="input" />
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button onclick="closeModal()" class="btn-secondary press">Отмена</button>
+            <button onclick="saveReplacePair('${pairKey}')" class="btn-primary press">Заменить</button>
+          </div>
+        </div>
+      `);
+      onReplaceSubjectChange();
+    }
+
+    function onReplaceSubjectChange() {
+      const val = document.getElementById('repSubjectSelect').value;
+      const wrap = document.getElementById('repCustomNameWrap');
+      if (val === 'custom') {
+        wrap.classList.remove('hidden');
+        document.getElementById('repTeacher').value = '';
+        document.getElementById('repRoom').value = '';
+      } else {
+        wrap.classList.add('hidden');
+        document.getElementById('repTeacher').value = SUBJECTS[val].teacher;
+        document.getElementById('repRoom').value = SUBJECTS[val].room;
+      }
+    }
+
+    function saveReplacePair(pairKey) {
+      const pair = Number(document.getElementById('repPairNum').value);
+      const subjectId = document.getElementById('repSubjectSelect').value;
+      const customName = document.getElementById('repCustomName').value.trim();
+      const teacher = document.getElementById('repTeacher').value.trim();
+      const room = document.getElementById('repRoom').value.trim();
+      if (subjectId === 'custom' && !customName) return showToast('Введите название предмета', 'error');
+      state.overrides[pairKey] = { type: 'replaced', pair, subjectId, customName, teacher, room };
+      saveState();
+      closeModal();
+      showToast('Пара заменена');
+      renderScheduleTab();
+    }
+
+    // --- Add Pair ---
+    function openAddPairModal() {
+      const optionsHtml = SUBJECT_LIST.map(s => `<option value="${s.id}">${escapeHtml(s.short)}</option>`).join('');
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-header">
+            <div>
+              <div class="sheet-title">Добавить пару</div>
+              <div style="font-size:12px; color:var(--text-sec)">${formatDateHeader(selectedDateStr)}</div>
+            </div>
+            <button onclick="closeModal()" class="close-btn press">✕</button>
+          </div>
+          <div class="stack-sm">
+            <div>
+              <label class="field-label">Номер пары</label>
+              <select id="addPairNum" class="input">
+                ${[1,2,3,4,5,6].map(n => `<option value="${n}">${n} пара (${PAIR_TIMES[n]})</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Предмет</label>
+              <select id="addSubjectSelect" class="input" onchange="onAddSubjectChange()">
+                ${optionsHtml}
+                <option value="custom">— Свой предмет —</option>
+              </select>
+            </div>
+            <div id="addCustomNameWrap" class="hidden">
+              <label class="field-label">Название предмета</label>
+              <input id="addCustomName" type="text" class="input" placeholder="Введите название..." />
+            </div>
+            <div class="date-filter-grid">
+              <div>
+                <label class="field-label">Преподаватель</label>
+                <input id="addTeacher" type="text" class="input" />
+              </div>
+              <div>
+                <label class="field-label">Аудитория</label>
+                <input id="addRoom" type="text" class="input" />
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button onclick="closeModal()" class="btn-secondary press">Отмена</button>
+            <button onclick="saveAddedPair()" class="btn-primary press">Добавить</button>
+          </div>
+        </div>
+      `);
+      onAddSubjectChange();
+    }
+
+    function onAddSubjectChange() {
+      const val = document.getElementById('addSubjectSelect').value;
+      const wrap = document.getElementById('addCustomNameWrap');
+      if (val === 'custom') {
+        wrap.classList.remove('hidden');
+        document.getElementById('addTeacher').value = '';
+        document.getElementById('addRoom').value = '';
+      } else {
+        wrap.classList.add('hidden');
+        document.getElementById('addTeacher').value = SUBJECTS[val].teacher;
+        document.getElementById('addRoom').value = SUBJECTS[val].room;
+      }
+    }
+
+    function saveAddedPair() {
+      const pair = Number(document.getElementById('addPairNum').value);
+      const subjectId = document.getElementById('addSubjectSelect').value;
+      const customName = document.getElementById('addCustomName').value.trim();
+      const teacher = document.getElementById('addTeacher').value.trim();
+      const room = document.getElementById('addRoom').value.trim();
+      if (subjectId === 'custom' && !customName) return showToast('Введите название предмета', 'error');
+      if (!state.addedPairs[selectedDateStr]) state.addedPairs[selectedDateStr] = [];
+      state.addedPairs[selectedDateStr].push({
+        id: Date.now().toString(36),
+        pair, subjectId, customName, teacher, room
+      });
+      saveState();
+      closeModal();
+      showToast('Пара добавлена');
+      renderScheduleTab();
+    }
+
+    // --- Files Modals ---
+    function openPairFilesModal(pairKey, pairNum, subjectId, customName) {
+      const pairFiles = filesCache.filter(f => f.pairKey === pairKey);
+      const subj = getSubjectInfo(subjectId, customName);
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-header">
+            <div style="min-width:0">
+              <div class="sheet-title truncate">Файлы пары</div>
+              <div style="font-size:12px; color:var(--text-sec)" class="truncate">${escapeHtml(subj.short)} • ${formatHumanDate(selectedDateStr)}</div>
+            </div>
+            <button onclick="closeModal()" class="close-btn press">✕</button>
+          </div>
+          <div class="stack-sm">
+            ${pairFiles.length === 0 ? `<div style="text-align:center; padding:24px 0; font-size:13px; color:var(--text-muted)">Файлы к этой паре не прикреплены</div>` : pairFiles.map(f => `
+              <div style="display:flex; align-items:center; gap:10px; padding:10px; border-radius:18px; background:var(--surface-alt)">
+                ${renderFileThumb(f)}
+                <div style="flex:1; min-width:0">
+                  <div class="truncate" style="font-size:13px; font-weight:700">${escapeHtml(f.name)}</div>
+                  <div style="font-size:11px; color:var(--text-muted)" class="tabular">${formatFileSize(f.size)}</div>
+                </div>
+                <button onclick="previewFile('${f.id}')" class="icon-btn-sm press" title="Просмотр">👁</button>
+                <button onclick="downloadFile('${f.id}')" class="icon-btn-sm press" title="Скачать">⬇</button>
+                <button onclick="confirmDeleteFile('${f.id}')" class="icon-btn-sm danger press" title="Удалить">✕</button>
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="triggerFileUpload('${selectedDateStr}', '${pairKey}', ${pairNum}, '${subjectId}', '${escapeHtml(customName)}')" class="btn-primary press">+ Прикрепить файлы</button>
+        </div>
+      `);
+    }
+
+    function openArchiveUploadModal() {
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-header">
+            <div class="sheet-title">Прикрепить файл</div>
+            <button onclick="closeModal()" class="close-btn press">✕</button>
+          </div>
+          <div class="stack-sm">
+            <div>
+              <label class="field-label">Дата</label>
+              <input id="archUploadDate" type="date" min="${START_DATE_STR}" max="${END_DATE_STR}" value="${selectedDateStr}" onchange="updateArchiveUploadPairs()" class="input tabular" />
+            </div>
+            <div>
+              <label class="field-label">Пара</label>
+              <select id="archUploadPair" class="input"></select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button onclick="closeModal()" class="btn-secondary press">Отмена</button>
+            <button onclick="startArchiveUpload()" class="btn-primary press">Выбрать файл</button>
+          </div>
+        </div>
+      `);
+      updateArchiveUploadPairs();
+    }
+
+    function updateArchiveUploadPairs() {
+      const dateStr = document.getElementById('archUploadDate').value;
+      const select = document.getElementById('archUploadPair');
+      const classes = getClassesForDate(dateStr).filter(c => !c.isCancelled);
+      if (classes.length === 0) {
+        select.innerHTML = `<option value="">На эту дату нет пар</option>`;
+      } else {
+        select.innerHTML = classes.map(c =>
+          `<option value="${escapeHtml(JSON.stringify({ pairKey: c.pairKey, pairNum: c.pair, subjectId: c.subjectId, customName: c.customName || '' }))}">${c.pair} пара — ${escapeHtml(c.short)}</option>`
+        ).join('');
+      }
+    }
+
+    function startArchiveUpload() {
+      const dateStr = document.getElementById('archUploadDate').value;
+      const val = document.getElementById('archUploadPair').value;
+      if (!val) return showToast('Выберите дату, на которую есть пары', 'error');
+      const meta = JSON.parse(val);
+      triggerFileUpload(dateStr, meta.pairKey, meta.pairNum, meta.subjectId, meta.customName);
+    }
+
+    function triggerFileUpload(dateStr, pairKey, pairNum, subjectId, customName) {
+      pendingUploadTarget = { dateStr, pairKey, pairNum, subjectId, customName };
+      const input = document.getElementById('globalFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    async function handleFilesSelected(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length || !pendingUploadTarget) return;
+      for (const file of files) {
+        await saveFileToDB({
+          id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          dateStr: pendingUploadTarget.dateStr,
+          pairKey: pendingUploadTarget.pairKey,
+          pairNum: pendingUploadTarget.pairNum,
+          subjectId: pendingUploadTarget.subjectId,
+          customName: pendingUploadTarget.customName,
+          name: file.name,
+          size: file.size,
+          type: file.type || 'application/octet-stream',
+          createdAt: new Date().toISOString(),
+          blob: file
+        });
+      }
+      showToast(`Загружено файлов: ${files.length}`);
+      if (activeTab === 'schedule') {
+        openPairFilesModal(pendingUploadTarget.pairKey, pendingUploadTarget.pairNum, pendingUploadTarget.subjectId, pendingUploadTarget.customName);
+        renderDayClasses();
+      } else {
+        closeModal();
+        renderArchive();
+      }
+      pendingUploadTarget = null;
+    }
+
+    function previewFile(fileId) {
+      const f = filesCache.find(x => x.id === fileId);
+      if (!f) return;
+      const url = getFileObjectUrl(f);
+      let bodyHtml = '';
+      if (f.type.startsWith('image/')) {
+        bodyHtml = `<img src="${url}" alt="${escapeHtml(f.name)}" style="max-height:60vh; max-width:100%; margin:0 auto; border-radius:18px; display:block; object-fit:contain" />`;
+      } else if (f.type === 'application/pdf') {
+        bodyHtml = `<iframe src="${url}" style="width:100%; height:60vh; border-radius:18px; border:1px solid var(--border)"></iframe>`;
+      } else {
+        bodyHtml = `<div style="text-align:center; padding:28px 0"><div style="font-weight:700">Предпросмотр недоступен</div><div style="font-size:12px; color:var(--text-sec); margin-top:4px">${escapeHtml(f.name)} (${formatFileSize(f.size)})</div></div>`;
+      }
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-header">
+            <div class="truncate" style="font-size:14px; font-weight:700">${escapeHtml(f.name)}</div>
+            <button onclick="closeModal()" class="close-btn press">✕</button>
+          </div>
+          <div>${bodyHtml}</div>
+          <div class="btn-row">
+            <button onclick="downloadFile('${f.id}')" class="btn-primary press">Скачать</button>
+            <button onclick="closeModal()" class="btn-secondary press">Закрыть</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function downloadFile(fileId) {
+      const f = filesCache.find(x => x.id === fileId);
+      if (!f) return;
+      const a = document.createElement('a');
+      a.href = getFileObjectUrl(f);
+      a.download = f.name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function confirmDeleteFile(fileId) {
+      const f = filesCache.find(x => x.id === fileId);
+      if (!f) return;
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-title">Удалить файл?</div>
+          <p style="font-size:13px; color:var(--text-sec)">Файл <strong style="color:var(--text)">${escapeHtml(f.name)}</strong> будет удалён без возможности восстановления.</p>
+          <div class="btn-row">
+            <button onclick="closeModal()" class="btn-secondary press">Отмена</button>
+            <button onclick="executeDeleteFile('${fileId}')" class="btn-danger-solid press">Удалить</button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function executeDeleteFile(fileId) {
+      await deleteFileFromDB(fileId);
+      closeModal();
+      showToast('Файл удалён');
+      renderCurrentTab();
+    }
+
+    // --- Settings ---
+    function openSettingsModal() {
+      const isDarkNow = document.documentElement.classList.contains('dark');
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-header">
+            <div class="sheet-title">Настройки</div>
+            <button onclick="closeModal()" class="close-btn press">✕</button>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-item">
+              <div>
+                <div style="font-size:14px; font-weight:700">Инвертировать 3/4 недели</div>
+                <div style="font-size:12px; color:var(--text-sec)">Поменять местами чётность расписания</div>
+              </div>
+              <button onclick="toggleWeekParityFromSettings()" class="switch ${state.settings.invertWeeks ? 'on' : ''}">
+                <div class="switch-knob"></div>
+              </button>
+            </div>
+            <div class="settings-item">
+              <div>
+                <div style="font-size:14px; font-weight:700">Тёмная тема (AMOLED)</div>
+                <div style="font-size:12px; color:var(--text-sec)">Глубокий чёрный фон One UI Dark</div>
+              </div>
+              <button onclick="toggleTheme(); openSettingsModal();" class="switch ${isDarkNow ? 'on' : ''}">
+                <div class="switch-knob"></div>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label">Резервная копия (JSON)</div>
+            <div class="btn-row">
+              <button onclick="exportBackupJson()" class="btn-secondary press">Экспорт</button>
+              <button onclick="document.getElementById('importJsonInput').click()" class="btn-secondary press">Импорт</button>
+            </div>
+          </div>
+
+          <button onclick="confirmResetAll()" class="btn-danger press">Сбросить все данные</button>
+        </div>
+      `);
+    }
+
+    function toggleWeekParityFromSettings() {
+      state.settings.invertWeeks = !state.settings.invertWeeks;
+      saveState();
+      renderCurrentTab();
+      openSettingsModal();
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `diary_9ssa_251_backup_${getTodayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Резервная копия скачана');
+    }
+
+    function handleImportJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (typeof parsed !== 'object' || !parsed) throw new Error('Invalid');
+          state = {
+            attendance: parsed.attendance || {},
+            grades: parsed.grades || {},
+            overrides: parsed.overrides || {},
+            addedPairs: parsed.addedPairs || {},
+            settings: { ...state.settings, ...(parsed.settings || {}) }
+          };
+          saveState();
+          applyTheme();
+          closeModal();
+          renderCurrentTab();
+          showToast('Данные импортированы');
+        } catch (err) {
+          showToast('Неверный формат JSON', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function confirmResetAll() {
+      openModal(`
+        <div class="sheet-body">
+          <div class="sheet-title" style="color:var(--red)">Сбросить все данные?</div>
+          <p style="font-size:13px; color:var(--text-sec)">Будут удалены все отметки посещаемости, оценки, замены, отмены и прикреплённые файлы.</p>
+          <div class="btn-row">
+            <button onclick="openSettingsModal()" class="btn-secondary press">Отмена</button>
+            <button onclick="executeResetAll()" class="btn-danger-solid press">Да, сбросить</button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function executeResetAll() {
+      try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      await clearFilesDB();
+      state = {
+        attendance: {},
+        grades: {},
+        overrides: {},
+        addedPairs: {},
+        settings: { invertWeeks: false, theme: state.settings.theme }
+      };
+      saveState();
+      closeModal();
+      renderCurrentTab();
+      showToast('Все данные сброшены');
+    }
+
+    /* =========================================================================
+       10. TOAST & BOOT
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      clearTimeout(toastTimer);
+      container.innerHTML = `<div class="toast ${type === 'error' ? 'error' : ''}">${escapeHtml(msg)}</div>`;
+      toastTimer = setTimeout(() => { container.innerHTML = ''; }, 2500);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadState();
+      applyTheme();
+      await initDB();
+      switchTab('schedule');
+    });
+  </script>
+</body>
+</html>
